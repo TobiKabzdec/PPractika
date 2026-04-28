@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ответ на заявку</title>
+</head>
+<body>
+    <h1>Ответ на заявку №{{ request.id }}</h1>
+
+    <p><strong>Пользователь:</strong> {{ request.user_fio }}</p>
+    <p><strong>Текст заявки:</strong><br>{{ request.request_text }}</p>
+    <p><strong>Статус:</strong> {{ request.status }}</p>
+    <p><strong>Дата создания:</strong> {{ request.created_at }}</p>
+
+    <form method="POST">
+        <label for="response_text">Текст ответа:</label><br>
+        <textarea name="response_text" id="response_text" rows="5" cols="60" required></textarea><br><br>
+        <input type="submit" value="Отправить ответ" class="btn btn-primary">
+    </form>
+
+    <br>
+    <a href="/expertises">← Вернуться к списку заявок</a>
+</body>
+</html>

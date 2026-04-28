@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Экспертизы — все заявки</title>
+</head>
+<body>
+    <h1>Экспертизы — обработка заявок</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID заявки</th>
+                <th>Пользователь</th>
+                <th>Текст заявки</th>
+                <th>Статус</th>
+                <th>Дата создания</th>
+                <th>Ответ</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for req in requests %}
+                <tr>
+                    <td>{{ req.id }}</td>
+                    <td>{{ req.user_fio }}</td>
+            <td>{{ req.request_text }}</td>
+            <td>{{ req.status }}</td>
+            <td>{{ req.created_at }}</td>
+            <td>{{ req.response_text or 'Нет ответа' }}</td>
+            <td>
+                {% if req.status != 'обработана' %}
+                    <a href="/admin/respond/{{ req.id }}">Ответить</a>
+                {% else %}
+                    Обработана
+                {% endif %}
+            </td>
+        </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="/glavnaya">Вернуться на главную</a>
+</body>
+</html>

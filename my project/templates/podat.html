@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Подать заявку{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Подать заявку</h2>
+
+    <!-- Сообщение об успехе -->
+    {% if success_message %}
+        <div class="alert alert-success">
+            {{ success_message }}
+        </div>
+    {% endif %}
+
+    <form method="POST" action="/podat" id="requestForm">
+        <div class="form-group">
+            <label for="fio">ФИО:</label>
+            <input type="text" id="fio" name="fio"
+                   value="{{ session.fio if session.fio else '' }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email"
+                   value="{{ session.email if session.email else '' }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Номер телефона:</label>
+            <input type="tel" id="phone" name="phone"
+                   value="{{ session.phone if session.phone else '' }}"
+                   pattern="[0-9]{10,11}"
+                   placeholder="79991234567"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="request_text">Текст заявки:</label>
+            <textarea id="request_text" name="request_text"
+                      rows="6"
+                      placeholder="Опишите подробно суть вашей заявки..."
+                      required></textarea>
+        </div>
+
+        <button type="submit">Отправить заявку</button>
+    </form>
+</div>
+{% endblock %}

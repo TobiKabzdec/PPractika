@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация / Вход{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Регистрация / Вход в систему</h2>
+
+
+    <!-- Вкладки для переключения между регистрацией и входом -->
+    <div class="tabs">
+        <div class="tab active" data-tab="register" onclick="switchTab('register')">Регистрация</div>
+        <div class="tab" data-tab="login" onclick="switchTab('login')">Вход</div>
+    </div>
+
+    <!-- Форма регистрации -->
+    <div id="register" class="tab-content active">
+        <form method="POST" action="/register">
+            <div class="form-group">
+                <label for="fio">ФИО:</label>
+                <input type="text" id="fio" name="fio" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Номер телефона:</label>
+                <input type="tel" id="phone" name="phone" required pattern="[0-9]{10,11}" placeholder="79991234567">
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Пароль:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+    </div>
+
+    <!-- Форма входа -->
+    <div id="login" class="tab-content">
+        <form method="POST" action="/login">
+            <div class="form-group">
+                <label for="login">Телефон или Email:</label>
+                <input type="text" id="login" name="login" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Пароль:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="robot" name="robot" required>
+                <label for="robot">Я не робот</label>
+            </div>
+            <button type="submit">Войти</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Аккаунт пользователя{% endblock %}
+
+{% block content %}
+<div class="content">
+    <h1>Личный кабинет</h1>
+
+    {% if user %}
+        <div class="user-info">
+            <h2>Данные пользователя</h2>
+            <div class="label">ФИО</div>
+            <div class="input">{{ user.fio }}</div>
+
+            <div class="label">Почта</div>
+            <div class="input">{{ user.email }}</div>
+
+            <div class="label">Номер телефона</div>
+            <div class="input">{{ user.phone }}</div>
+        </div>
+
+        <div class="requests">
+            <h2>Мои заявки</h2>
+            {% if requests %}
+                {% for request in requests %}
+                    <div class="request">
+                <strong>ID:</strong> {{ request.id }}<br>
+                <strong>Текст заявки:</strong> {{ request.request_text }}<br>
+                <strong>Статус:</strong> {{ request.status }}<br>
+                <strong>Дата создания:</strong> {{ request.created_at }}<br>
+                {% if request.response_text %}
+                    <strong>Ответ эксперта:</strong> {{ request.response_text }}
+                {% endif %}
+            </div>
+                {% endfor %}
+            {% else %}
+                <p>У вас пока нет активных заявок.</p>
+            {% endif %}
+        </div>
+    {% else %}
+        <p>Не удалось загрузить данные пользователя.</p>
+    {% endif %}
+</div>
+{% endblock %}

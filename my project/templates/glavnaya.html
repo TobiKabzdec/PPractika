@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Главная</title>
+</head>
+<body>
+    <h1>Главная страница</h1>
+    <p>Здравствуйте, {{ user.fio }}!</p>
+
+    <a href="/podat">Подать заявку</a> |
+    <a href="/akk">Мой аккаунт</a>
+
+    <!-- Показываем кнопку «Экспертизы» только для kuzikov06@inbox.ru -->
+    {% if show_expertise_button %}
+        | <a href="/expertises">Экспертизы</a>
+    {% endif %}
+
+    | <a href="/logout">Выйти</a>
+</body>
+</html>
